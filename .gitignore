@@ -1,0 +1,93 @@
+# ========================
+# 🔒 SEGURANÇA & CREDENCIAIS (CRÍTICO)
+# ========================
+# Arquivos de variáveis de ambiente (NUNCA commite isso)
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Chaves privadas e certificados
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# ========================
+# 🐍 PYTHON & AMBIENTE
+# ========================
+# Bytecode compilado
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribuição / Empacotamento
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Ambientes Virtuais (várias convenções de nomes)
+venv/
+.venv/
+env/
+.env/
+
+# ========================
+# 🗄️ BANCO DE DADOS & ORM
+# ========================
+# Bancos SQLite locais (comuns em dev)
+*.sqlite
+*.sqlite3
+*.db
+
+# Migrações: Ignorar versões geradas automaticamente se não forem revisadas
+# (Geralmente commitamos migrações do Alembic, mas ignoramos caches)
+__pycache__/
+
+# ========================
+# 🛠️ FERRAMENTAS & LINTERS
+# ========================
+# Type Checking (Mypy, Pyright, BasedPyright)
+.mypy_cache/
+.pyre/
+.pytype/
+.dmypy.json
+dmypy.json
+.basedpyright/
+
+# Testes (Pytest)
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+
+# ========================
+# 💻 IDE & EDITOR (Configurações Locais)
+# ========================
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+# (Nota: mantenha launch.json apenas se não tiver senhas hardcoded)
+
+# JetBrains (Pycharm)
+.idea/
+
+# Mac OS
+.DS_Store
+
+# ========================
+# 📄 DIVERSOS
+# ========================
+# Logs de erro ou acesso
+*.log
+npm-debug.log*
+
+# Backups temporários
+*.bak
+*.swp
+*.swo

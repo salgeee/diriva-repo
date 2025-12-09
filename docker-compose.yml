@@ -1,0 +1,43 @@
+services:
+  # Serviço do Banco de Dados
+  db:
+    image: postgres:15-alpine
+    container_name: diriva-db
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=diriva
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Serviço da API (Backend)
+  api:
+    build: ./backend # Aponta para onde está o Dockerfile
+    container_name: diriva-api
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env # Lê o seu arquivo .env original
+    environment:
+      # SOBRESCREVE a URL do banco para funcionar no Docker
+      # Dentro do Docker, 'localhost' é o próprio container.
+      # O banco está no host chamado 'db' (nome do serviço acima).
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@db:5432/diriva
+    ports:
+      - "8000:8000"
+    volumes:
+      # Isso faz com que alterações no código local reflitam na hora (Hot Reload)
+      - ./backend:/app
+
+volumes:
+  postgres_data:
